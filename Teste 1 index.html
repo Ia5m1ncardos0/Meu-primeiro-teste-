@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo Verdadeiro ou Falso</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .caixa {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 350px;
+      width: 90%;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 8px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+    }
+    .btn-v { background-color: #28a745; }
+    .btn-f { background-color: #dc3545; }
+    #resultado {
+      margin-top: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caixa">
+    <h2>Verdadeiro ou Falso?</h2>
+    <p id="pergunta">Carregando...</p>
+    
+    <button class="btn-v" onclick="verificar(true)">Verdadeiro</button>
+    <button class="btn-f" onclick="verificar(false)">Falso</button>
+    
+    <p id="resultado"></p>
+  </div>
+
+  <script>
+    const perguntas = [
+      { texto: "O GitHub serve para guardar códigos e projetos.", resposta: true },
+      { texto: "HTML é uma linguagem usada para cozinhar.", resposta: false },
+      { texto: "Um commit salva alterações no repositório.", resposta: true }
+    ];
+
+    let atual = 0;
+    let pontos = 0;
+
+    function mostrarPergunta() {
+      if (atual < perguntas.length) {
+        document.getElementById("pergunta").innerText = perguntas[atual].texto;
+      } else {
+        document.getElementById("pergunta").innerText = "Fim de jogo! Você acertou " + pontos + " de " + perguntas.length + ".";
+      }
+    }
+
+    function verificar(escolha) {
+      if (atual >= perguntas.length) return;
+
+      if (escolha === perguntas[atual].resposta) {
+        pontos++;
+        document.getElementById("resultado").innerText = "Acertou!";
+        document.getElementById("resultado").style.color = "green";
+      } else {
+        document.getElementById("resultado").innerText = "Errou!";
+        document.getElementById("resultado").style.color = "red";
+      }
+
+      atual++;
+      setTimeout(() => {
+        document.getElementById("resultado").innerText = "";
+        mostrarPergunta();
+      }, 1000);
+    }
+
+    mostrarPergunta();
+  </script>
+
+</body>
+</html>
